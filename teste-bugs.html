@@ -58,9 +58,7 @@
       opacity: 0.45;
       transition: opacity 0.15s ease, border-color 0.15s ease;
     }
-    .langs button:hover {
-      opacity: 0.85;
-    }
+    .langs button:hover { opacity: 0.85; }
     .langs button.active {
       opacity: 1;
       border-color: #232320;
@@ -96,6 +94,39 @@
       color: #6e6c64;
       line-height: 1.5;
     }
+    details.help {
+      margin-top: 14px;
+      background: #f9f8f4;
+      border: 1px solid #e9e7df;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #55534c;
+    }
+    details.help summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #232320;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.help summary::-webkit-details-marker { display: none; }
+    details.help summary::after {
+      content: "+";
+      font-size: 15px;
+      color: #7c7a72;
+      line-height: 1;
+    }
+    details.help[open] summary::after { content: "−"; }
+    details.help ul {
+      margin-top: 10px;
+      padding-left: 16px;
+      line-height: 1.5;
+    }
+    details.help li { margin-bottom: 6px; }
+    details.help li:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -136,65 +167,4 @@
     <p class="sub" id="sub"></p>
 
     <div class="step">
-      <a class="btn btn-primary" id="btn1" href="https://groups.google.com/g/dont-bug-me-testers" target="_blank" rel="noopener"></a>
-      <p class="hint" id="hint1"></p>
-    </div>
-
-    <div class="step">
-      <a class="btn btn-secondary" id="btn2" href="https://play.google.com/apps/testing/com.ludicloop.dontbugme" target="_blank" rel="noopener"></a>
-      <p class="hint" id="hint2"></p>
-    </div>
-
-    <p class="note" id="note"></p>
-  </main>
-
-  <script>
-    const copy = {
-      en: {
-        sub: "To install the game in closed testing on Android, follow these 2 quick steps in order:",
-        btn1: "1. Join the tester group",
-        hint1: "Tap \"Join group\", then come back to this page.",
-        btn2: "2. Install on Google Play",
-        hint2: "Tap \"Become a tester\", then download the app.",
-        note: "Android only. Use the same Google account active in your phone's Play Store. Please keep the app installed for 14 days."
-      },
-      pt: {
-        sub: "Para instalar o jogo em teste fechado no Android, faz estes 2 passos rápidos por ordem:",
-        btn1: "1. Entrar no grupo de testes",
-        hint1: "Clica em \"Aderir ao grupo\" e volta a esta página.",
-        btn2: "2. Instalar na Google Play",
-        hint2: "Clica em \"Tornar-se testador\" e depois em descarregar.",
-        note: "Apenas para Android. Usa a mesma conta Google que tens ativa na Google Play Store do telemóvel. Mantém a app instalada durante 14 dias."
-      },
-      es: {
-        sub: "Para instalar el juego en prueba cerrada en Android, sigue estos 2 pasos rápidos en orden:",
-        btn1: "1. Unirse al grupo de pruebas",
-        hint1: "Pulsa \"Unirme al grupo\" y vuelve a esta página.",
-        btn2: "2. Instalar en Google Play",
-        hint2: "Pulsa \"Convertirse en tester\" y descarga la app.",
-        note: "Solo para Android. Usa la misma cuenta de Google activa en Google Play Store. Mantén la app instalada durante 14 días."
-      }
-    };
-
-    function setLang(lang) {
-      const t = copy[lang] || copy.en;
-      document.documentElement.lang = lang;
-      document.getElementById("sub").textContent = t.sub;
-      document.getElementById("btn1").textContent = t.btn1;
-      document.getElementById("hint1").textContent = t.hint1;
-      document.getElementById("btn2").textContent = t.btn2;
-      document.getElementById("hint2").textContent = t.hint2;
-      document.getElementById("note").textContent = t.note;
-      document.querySelectorAll(".langs button").forEach(b => {
-        b.classList.toggle("active", b.dataset.lang === lang);
-      });
-    }
-
-    document.querySelectorAll(".langs button").forEach(b => {
-      b.addEventListener("click", () => setLang(b.dataset.lang));
-    });
-
-    setLang("en");
-  </script>
-</body>
-</html>
+      <a class="btn btn-primary" id="btn1" href="
