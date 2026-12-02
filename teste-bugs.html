@@ -167,4 +167,98 @@
     <p class="sub" id="sub"></p>
 
     <div class="step">
-      <a class="btn btn-primary" id="btn1" href="
+      <a class="btn btn-primary" id="btn1" href="https://groups.google.com/g/dont-bug-me-testers" target="_blank" rel="noopener"></a>
+      <p class="hint" id="hint1"></p>
+    </div>
+
+    <div class="step">
+      <a class="btn btn-secondary" id="btn2" href="https://play.google.com/apps/testing/com.ludicloop.dontbugme" target="_blank" rel="noopener"></a>
+      <p class="hint" id="hint2"></p>
+    </div>
+
+    <p class="note" id="note"></p>
+
+    <details class="help">
+      <summary id="helpTitle"></summary>
+      <ul id="helpList"></ul>
+    </details>
+  </main>
+
+  <script>
+    const copy = {
+      en: {
+        sub: "To install the game in closed testing on Android, follow these 2 quick steps in order:",
+        btn1: "1. Join the tester group",
+        hint1: "Tap \"Join group\", then come back to this page.",
+        btn2: "2. Install on Google Play",
+        hint2: "Tap \"Become a tester\", then download the app.",
+        note: "Android only. Use the same Google account active in your phone's Play Store. Please keep the app installed for 14 days.",
+        helpTitle: "Seeing \"App not available\"?",
+        helpSteps: [
+          "Make sure you clicked \"Join group\" in step 1 (not just viewing the page).",
+          "Check your profile icon (top-right) in your browser and in the Google Play Store app — both must use the exact same Gmail account.",
+          "Switch to the matching account, wait 1–2 minutes, and tap step 2 again."
+        ]
+      },
+      pt: {
+        sub: "Para instalar o jogo em teste fechado no Android, faz estes 2 passos rápidos por ordem:",
+        btn1: "1. Entrar no grupo de testes",
+        hint1: "Clica em \"Aderir ao grupo\" e volta a esta página.",
+        btn2: "2. Instalar na Google Play",
+        hint2: "Clica em \"Tornar-se testador\" e depois em descarregar.",
+        note: "Apenas para Android. Usa a mesma conta Google que tens ativa na Google Play Store do telemóvel. Mantém a app instalada durante 14 dias.",
+        helpTitle: "Apareceu \"App not available\"?",
+        helpSteps: [
+          "Confirma que clicaste mesmo em \"Aderir ao grupo\" no passo 1 (e não apenas abriste a página).",
+          "Verifica a foto de perfil (canto superior direito) no browser e na app Google Play Store — ambas têm de usar o mesmo Gmail.",
+          "Muda para a conta certa, aguarda 1 a 2 minutos e volta a clicar no passo 2."
+        ]
+      },
+      es: {
+        sub: "Para instalar el juego en prueba cerrada en Android, sigue estos 2 pasos rápidos en orden:",
+        btn1: "1. Unirse al grupo de pruebas",
+        hint1: "Pulsa \"Unirme al grupo\" y vuelve a esta página.",
+        btn2: "2. Instalar en Google Play",
+        hint2: "Pulsa \"Convertirse en tester\" y descarga la app.",
+        note: "Solo para Android. Usa la misma cuenta de Google activa en Google Play Store. Mantén la app instalada durante 14 días.",
+        helpTitle: "¿Ves el error \"App not available\"?",
+        helpSteps: [
+          "Asegúrate de haber pulsado \"Unirme al grupo\" en el paso 1 (no solo abrir la página).",
+          "Revisa tu foto de perfil (arriba a la derecha) en el navegador y en Google Play Store: ambas deben usar exactamente la misma cuenta de Gmail.",
+          "Cambia a la cuenta correcta, espera 1–2 minutos y vuelve a pulsar el paso 2."
+        ]
+      }
+    };
+
+    function setLang(lang) {
+      const t = copy[lang] || copy.en;
+      document.documentElement.lang = lang;
+      document.getElementById("sub").textContent = t.sub;
+      document.getElementById("btn1").textContent = t.btn1;
+      document.getElementById("hint1").textContent = t.hint1;
+      document.getElementById("btn2").textContent = t.btn2;
+      document.getElementById("hint2").textContent = t.hint2;
+      document.getElementById("note").textContent = t.note;
+      document.getElementById("helpTitle").textContent = t.helpTitle;
+
+      const list = document.getElementById("helpList");
+      list.innerHTML = "";
+      t.helpSteps.forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        list.appendChild(li);
+      });
+
+      document.querySelectorAll(".langs button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".langs button").forEach(b => {
+      b.addEventListener("click", () => setLang(b.dataset.lang));
+    });
+
+    setLang("en");
+  </script>
+</body>
+</html>
