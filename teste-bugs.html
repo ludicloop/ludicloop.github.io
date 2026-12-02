@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Bug Me! — Android Beta</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f7f6f2;
+      color: #232320;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e6e4dc;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #5c6b57;
+      background: #edf2eb;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .langs button {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8a887f;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .langs button.active { color: #232320; text-decoration: underline; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .sub { font-size: 14px; color: #5f5d56; line-height: 1.5; margin-bottom: 24px; }
+    .step { margin-bottom: 16px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 12px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #232320; color: #ffffff; }
+    .btn-secondary { background: #edf2eb; color: #2d4029; border: 1px solid #d4e0d0; }
+    .hint { font-size: 12px; color: #6e6c64; margin-top: 6px; line-height: 1.4; }
+    .note {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #eceae2;
+      font-size: 12px;
+      color: #6e6c64;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <span class="badge">Android Beta</span>
+      <div class="langs">
+        <button data-lang="pt">PT</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="es">ES</button>
+      </div>
+    </div>
+
+    <h1>Don't Bug Me!</h1>
+    <p class="sub" id="sub"></p>
+
+    <div class="step">
+      <a class="btn btn-primary" id="btn1" href="https://groups.google.com/g/dont-bug-me-testers" target="_blank" rel="noopener"></a>
+      <p class="hint" id="hint1"></p>
+    </div>
+
+    <div class="step">
+      <a class="btn btn-secondary" id="btn2" href="https://play.google.com/apps/testing/com.ludicloop.dontbugme" target="_blank" rel="noopener"></a>
+      <p class="hint" id="hint2"></p>
+    </div>
+
+    <p class="note" id="note"></p>
+  </main>
+
+  <script>
+    const copy = {
+      pt: {
+        sub: "Para instalar o jogo em teste fechado no Android, faz estes 2 passos rápidos por ordem:",
+        btn1: "1. Entrar no grupo de testes",
+        hint1: "Clica em \"Aderir ao grupo\" e volta a esta página.",
+        btn2: "2. Instalar na Google Play",
+        hint2: "Clica em \"Tornar-se testador\" e depois em descarregar.",
+        note: "Apenas para Android. Usa a mesma conta Google que tens ativa na Google Play Store do telemóvel. Mantém a app instalada durante 14 dias."
+      },
+      en: {
+        sub: "To install the game in closed testing on Android, follow these 2 quick steps in order:",
+        btn1: "1. Join the tester group",
+        hint1: "Tap \"Join group\", then come back to this page.",
+        btn2: "2. Install on Google Play",
+        hint2: "Tap \"Become a tester\", then download the app.",
+        note: "Android only. Use the same Google account active in your phone's Play Store. Please keep the app installed for 14 days."
+      },
+      es: {
+        sub: "Para instalar el juego en prueba cerrada en Android, sigue estos 2 pasos rápidos en orden:",
+        btn1: "1. Unirse al grupo de pruebas",
+        hint1: "Pulsa \"Unirme al grupo\" y vuelve a esta página.",
+        btn2: "2. Instalar en Google Play",
+        hint2: "Pulsa \"Convertirse en tester\" y descarga la app.",
+        note: "Solo para Android. Usa la misma cuenta de Google activa en Google Play Store. Mantén la app instalada durante 14 días."
+      }
+    };
+
+    function setLang(lang) {
+      const t = copy[lang] || copy.en;
+      document.documentElement.lang = lang;
+      document.getElementById("sub").textContent = t.sub;
+      document.getElementById("btn1").textContent = t.btn1;
+      document.getElementById("hint1").textContent = t.hint1;
+      document.getElementById("btn2").textContent = t.btn2;
+      document.getElementById("hint2").textContent = t.hint2;
+      document.getElementById("note").textContent = t.note;
+      document.querySelectorAll(".langs button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".langs button").forEach(b => {
+      b.addEventListener("click", () => setLang(b.dataset.lang));
+    });
+
+    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+    setLang(copy[nav] ? nav : "en");
+  </script>
+</body>
+</html>
