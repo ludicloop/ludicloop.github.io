@@ -41,16 +41,35 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
+    .langs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .langs button {
       background: none;
-      border: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: #8a887f;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 3px;
       cursor: pointer;
-      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
     }
-    .langs button.active { color: #232320; text-decoration: underline; }
+    .langs button:hover {
+      opacity: 0.85;
+    }
+    .langs button.active {
+      opacity: 1;
+      border-color: #232320;
+    }
+    .langs svg {
+      display: block;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
     h1 { font-size: 24px; margin-bottom: 8px; }
     .sub { font-size: 14px; color: #5f5d56; line-height: 1.5; margin-bottom: 24px; }
     .step { margin-bottom: 16px; }
@@ -84,9 +103,32 @@
     <div class="top">
       <span class="badge">Android Beta</span>
       <div class="langs">
-        <button data-lang="pt">PT</button>
-        <button data-lang="en">EN</button>
-        <button data-lang="es">ES</button>
+        <button data-lang="en" title="English" aria-label="English">
+          <svg viewBox="0 0 60 36" width="22" height="14" aria-hidden="true">
+            <rect width="60" height="36" fill="#012169"/>
+            <path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="7"/>
+            <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3.5"/>
+            <path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="11"/>
+            <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/>
+          </svg>
+        </button>
+        <button data-lang="pt" title="Português" aria-label="Português">
+          <svg viewBox="0 0 60 36" width="22" height="14" aria-hidden="true">
+            <rect width="24" height="36" fill="#006600"/>
+            <rect x="24" width="36" height="36" fill="#FF0000"/>
+            <circle cx="24" cy="18" r="7" fill="#FFCC00"/>
+            <rect x="21" y="14.5" width="6" height="7" rx="2" fill="#FF0000"/>
+            <rect x="22.2" y="15.8" width="3.6" height="4.4" rx="1" fill="#fff"/>
+          </svg>
+        </button>
+        <button data-lang="es" title="Español" aria-label="Español">
+          <svg viewBox="0 0 60 36" width="22" height="14" aria-hidden="true">
+            <rect width="60" height="36" fill="#AA151B"/>
+            <rect y="9" width="60" height="18" fill="#F1BF00"/>
+            <rect x="14" y="13" width="7" height="10" rx="1.5" fill="#AA151B"/>
+            <circle cx="17.5" cy="18" r="2" fill="#F1BF00"/>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -152,8 +194,7 @@
       b.addEventListener("click", () => setLang(b.dataset.lang));
     });
 
-    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-    setLang(copy[nav] ? nav : "en");
+    setLang("en");
   </script>
 </body>
 </html>
